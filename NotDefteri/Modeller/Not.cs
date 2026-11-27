@@ -38,6 +38,13 @@ namespace NotDefteri
             }
         }
 
+        public bool Eslesiyor(string aranan)
+        {
+            if (string.IsNullOrWhiteSpace(aranan)) return true;
+            return Baslik.IndexOf(aranan, StringComparison.CurrentCultureIgnoreCase) >= 0
+                || Icerik.IndexOf(aranan, StringComparison.CurrentCultureIgnoreCase) >= 0;
+        }
+
         public void Duzelt()
         {
             if (Baslik == null) Baslik = "";

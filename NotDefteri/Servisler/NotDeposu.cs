@@ -50,9 +50,11 @@ namespace NotDefteri
             notlar.Remove(not);
         }
 
-        public List<Not> Listele()
+        public List<Not> Listele(string aranan, string kategori)
         {
             return notlar
+                .Where(n => n.Eslesiyor(aranan))
+                .Where(n => string.IsNullOrEmpty(kategori) || kategori == "Tümü" || n.Kategori == kategori)
                 .OrderByDescending(n => n.Sabitlendi)
                 .ThenByDescending(n => n.DuzenlemeTarihi)
                 .ToList();
